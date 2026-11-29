@@ -458,6 +458,13 @@ namespace os
 #endif
       }
 
+#if defined(OS_USE_SMP_SCHEDULER)
+      // SMP builds use TIMER0's free-running counter: clock_highres::now()
+      // reads it. The kernel takes that path only when the port defines
+      // the macro below; without it, it keeps the tick-based path.
+#define OS_HAS_PORT_CLOCK_HIGHRES_COUNTER
+#endif
+
       inline constexpr bool __attribute__ ((always_inline))
       clock_highres::has_hardware_counter (void) noexcept
       {
