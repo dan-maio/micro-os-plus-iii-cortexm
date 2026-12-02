@@ -1,0 +1,220 @@
+{
+  "$schema": "https://xpack.github.io/xcdl/schemas/xcdl-2.0.0.json",
+  "minimumXcdlRequired": "2.0.0",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
+  "cdlComponents": [
+    {
+      "id": "micro-os-plus.iii-cortexm",
+      "display": "Cortex-M port",
+      "description": "Upstream's single-core Cortex-M port core.",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "sourceFiles": [
+        "src/rtos/os-core.cpp",
+        "src/semihosting-exit.cpp"
+      ],
+      "alias": "micro-os-plus::cortexm"
+    },
+    {
+      "id": "micro-os-plus.iii-cortexm-rp2350",
+      "display": "Cortex-M port, RP2350",
+      "description": "The Cortex-M33 core with the RP2350 SMP branch.",
+      "publicIncludeFolders": [
+        "include-rp2350",
+        "include"
+      ],
+      "sourceFiles": [
+        "src/rtos/os-core-rp2350.cpp",
+        "src/semihosting-exit.cpp"
+      ],
+      "alias": "micro-os-plus::cortexm-rp2350"
+    },
+    {
+      "id": "micro-os-plus.iii-cortexm-rp2040",
+      "display": "Cortex-M port, RP2040",
+      "description": "The RP2350 core brought to the RP2040's Cortex-M0+.",
+      "publicIncludeFolders": [
+        "include-rp2040",
+        "include"
+      ],
+      "sourceFiles": [
+        "src/rtos/os-core-rp2040.cpp",
+        "src/semihosting-exit.cpp"
+      ],
+      "alias": "micro-os-plus::cortexm-rp2040"
+    },
+    {
+      "id": "micro-os-plus.iii-cortexm-qemu-m0",
+      "display": "Generic Cortex-M0 QEMU core",
+      "description": "The single-core port on a generic m0 core, for the QEMU platforms.",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "sourceFiles": [
+        "src/rtos/os-core.cpp",
+        "src/semihosting-exit.cpp",
+        "src/libc/getentropy.c"
+      ],
+      "publicDefines": [
+        "OS_USE_TRACE_SEMIHOSTING_STDOUT"
+      ],
+      "publicCompilerOptions": {
+        "target": [
+          "-mcpu=cortex-m0",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ],
+        "linker": [
+          "-mcpu=cortex-m0",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-nostartfiles"
+        ]
+      },
+      "dependencies": [
+        "micro-os-plus.iii"
+      ],
+      "alias": "micro-os-plus::cortexm-qemu-m0"
+    },
+    {
+      "id": "micro-os-plus.iii-cortexm-qemu-m3",
+      "display": "Generic Cortex-M3 QEMU core",
+      "description": "The single-core port on a generic m3 core, for the QEMU platforms.",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "sourceFiles": [
+        "src/rtos/os-core.cpp",
+        "src/semihosting-exit.cpp",
+        "src/libc/getentropy.c"
+      ],
+      "publicDefines": [
+        "OS_USE_TRACE_SEMIHOSTING_STDOUT"
+      ],
+      "publicCompilerOptions": {
+        "target": [
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft"
+        ],
+        "linker": [
+          "-mcpu=cortex-m3",
+          "-mthumb",
+          "-mfloat-abi=soft",
+          "-nostartfiles"
+        ]
+      },
+      "dependencies": [
+        "micro-os-plus.iii"
+      ],
+      "alias": "micro-os-plus::cortexm-qemu-m3"
+    },
+    {
+      "id": "micro-os-plus.iii-cortexm-qemu-m4f",
+      "display": "Generic Cortex-M4F QEMU core",
+      "description": "The single-core port on a generic m4f core, for the QEMU platforms.",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "sourceFiles": [
+        "src/rtos/os-core.cpp",
+        "src/semihosting-exit.cpp",
+        "src/libc/getentropy.c"
+      ],
+      "publicDefines": [
+        "OS_USE_TRACE_SEMIHOSTING_STDOUT"
+      ],
+      "publicCompilerOptions": {
+        "target": [
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfloat-abi=hard",
+          "-mfpu=fpv4-sp-d16"
+        ],
+        "linker": [
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfloat-abi=hard",
+          "-mfpu=fpv4-sp-d16",
+          "-nostartfiles"
+        ]
+      },
+      "dependencies": [
+        "micro-os-plus.iii"
+      ],
+      "alias": "micro-os-plus::cortexm-qemu-m4f"
+    },
+    {
+      "id": "micro-os-plus.cortexm-qemu",
+      "display": "Generic Cortex-M7 QEMU core",
+      "description": "The single-core port on a generic m7 core, for the QEMU platforms.",
+      "publicIncludeFolders": [
+        "include"
+      ],
+      "sourceFiles": [
+        "src/rtos/os-core.cpp",
+        "src/semihosting-exit.cpp",
+        "src/libc/getentropy.c"
+      ],
+      "publicDefines": [
+        "OS_USE_TRACE_SEMIHOSTING_STDOUT"
+      ],
+      "publicCompilerOptions": {
+        "target": [
+          "-mcpu=cortex-m7",
+          "-mthumb",
+          "-mfloat-abi=hard",
+          "-mfpu=fpv5-d16"
+        ],
+        "linker": [
+          "-mcpu=cortex-m7",
+          "-mthumb",
+          "-mfloat-abi=hard",
+          "-mfpu=fpv5-d16",
+          "-nostartfiles"
+        ]
+      },
+      "dependencies": [
+        "micro-os-plus.iii"
+      ],
+      "alias": "micro-os-plus::cortexm-qemu-m7"
+    },
+    {
+      "id": "micro-os-plus.iii-cortexm-qemu-m33",
+      "display": "Generic Cortex-M33 QEMU core",
+      "description": "The single-core port on a generic m33 core, for the QEMU platforms.",
+      "publicIncludeFolders": [
+        "include-m33"
+      ],
+      "sourceFiles": [
+        "src/rtos/os-core-m33.cpp",
+        "src/semihosting-exit.cpp",
+        "src/libc/getentropy.c"
+      ],
+      "publicDefines": [
+        "OS_USE_TRACE_SEMIHOSTING_STDOUT"
+      ],
+      "publicCompilerOptions": {
+        "target": [
+          "-mcpu=cortex-m33",
+          "-mthumb",
+          "-mfloat-abi=hard",
+          "-mfpu=fpv5-sp-d16"
+        ],
+        "linker": [
+          "-mcpu=cortex-m33",
+          "-mthumb",
+          "-mfloat-abi=hard",
+          "-mfpu=fpv5-sp-d16",
+          "-nostartfiles"
+        ]
+      },
+      "dependencies": [
+        "micro-os-plus.iii"
+      ],
+      "alias": "micro-os-plus::cortexm-qemu-m33"
+    }
+  ]
+}
