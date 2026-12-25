@@ -632,7 +632,7 @@ namespace os
 
           instrumentation::scheduler::reschedule();
 
-          os::rtos::scheduler::is_reschedule_pending = true;
+          os::rtos::scheduler::internal_set_reschedule_pending ();
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wold-style-cast"
@@ -877,7 +877,7 @@ namespace os
           // but without it the semaphore stress test sometimes fails
           // on debug, so better safe than sorry.
 
-          os::rtos::scheduler::is_reschedule_pending = false;
+          os::rtos::scheduler::internal_clear_reschedule_pending ();
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wold-style-cast"

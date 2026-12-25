@@ -170,6 +170,52 @@ namespace os
 
       namespace interrupts
       {
+        // All the interrupts with configurable priority, via PRIMASK.
+        inline void __attribute__ ((always_inline))
+        enable (void)
+        {
+          __enable_irq ();
+        }
+
+        inline void __attribute__ ((always_inline))
+        disable (void)
+        {
+          __disable_irq ();
+        }
+
+        inline void __attribute__ ((always_inline))
+        set_stack_limit (const void* bottom)
+        {
+// Armv8-M and Armv8.1-M, Baseline and Mainline (M23, M33, M55, M85) have
+// the MSPLIM register; the earlier architectures have no stack limit.
+// Not the CMSIS `__set_MSPLIM()`, which tests `__ARM_ARCH_8M_MAIN__` and
+// does nothing on Armv8.1-M.
+#if (__ARM_ARCH >= 8)
+          // The low 3 bits of MSPLIM are ignored; round up, to never
+          // allow more than the stack area.
+          uint32_t limit
+              = (static_cast<uint32_t> (reinterpret_cast<uintptr_t> (bottom))
+                 + 7U)
+                & ~7U;
+          __asm__ volatile ("msr msplim, %0" : : "r"(limit) :);
+// Mainline: v8-M Main, v8.1-M (M33, M55, M85).
+#if (__ARM_ARCH_ISA_THUMB == 2)
+          // Ignore the limit in HardFault and NMI, otherwise the
+          // HardFault that reports the stack overflow cannot stack its
+          // exception frame, and the processor locks up.
+          // SCB->CCR |= SCB_CCR_STKOFHFNMIGN_Msk; the CMSIS `SCB` macro
+          // uses an old-style cast, rejected by the C++ warnings.
+          // Not a compound assignment, deprecated by C++20 for volatile
+          // objects; GCC 11 warns about it.
+          volatile uint32_t* const ccr
+              = reinterpret_cast<volatile uint32_t*> (0xE000ED14UL);
+          *ccr = *ccr | (1UL << 10);
+#endif
+#else
+          (void)bottom;
+#endif
+        }
+
         inline bool __attribute__ ((always_inline))
         in_handler_mode (void)
         {
