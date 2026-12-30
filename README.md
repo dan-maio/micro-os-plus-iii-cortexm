@@ -1,7 +1,7 @@
 # micro-os-plus-iii-cortexm
 
 The Cortex-M port of µOS++ III, an xPack used by the kernel's test project
-(`micro-os-plus-iii/tests`) and by applications, as upstream's Cortex-M port
+(`rtos/tests`) and by applications, as upstream's Cortex-M port
 is. The boards and their tests are in the kernel's `tests/platforms/cortexm-*/`;
 the chips' support is in the device packages `micro-os-plus-iii-devices-rp2xxx`
 and `micro-os-plus-iii-devices-stm32f4`.
@@ -46,7 +46,7 @@ From the kernel's test project, with the port and the device packages linked
 (`xpm link` once in each, then `xpm run link-deps --config <configuration>`):
 
 ```sh
-cd micro-os-plus-iii/tests
+cd rtos/tests
 xpm run prepare --config cortexm-nucleof411-cmake-gcc-debug
 xpm run build   --config cortexm-nucleof411-cmake-gcc-debug
 cd build/cortexm-nucleof411-cmake-gcc-debug
@@ -103,13 +103,13 @@ the tests' emulated configurations link, with `tests/device-qemu-cortexm`
 
 | target | CPU | used by |
 |---|---|---|
-| `micro-os-plus::cortexm-qemu-m0` | Cortex-M0 (`-mfloat-abi=soft`) | `qemu-cortex-m0` |
-| `micro-os-plus::cortexm-qemu-m3` | Cortex-M3 (`-mfloat-abi=soft`) | `qemu-cortex-m3` |
-| `micro-os-plus::cortexm-qemu-m4f` | Cortex-M4F (`-mfpu=fpv4-sp-d16`) | `qemu-cortex-m4f` |
-| `micro-os-plus::cortexm-qemu-m7` | Cortex-M7F (`-mfpu=fpv5-d16`) | `qemu-cortex-m7f` |
-| `micro-os-plus::cortexm-qemu-m33` | Cortex-M33 (`-mfpu=fpv5-sp-d16`), 1 or 2 CPUs | `pico2-1cpu`, `2xcortex-m33` |
+| `micro-os-plus::iii-architecture-cortexm-qemu-m0` | Cortex-M0 (`-mfloat-abi=soft`) | `qemu-cortex-m0` |
+| `micro-os-plus::iii-architecture-cortexm-qemu-m3` | Cortex-M3 (`-mfloat-abi=soft`) | `qemu-cortex-m3` |
+| `micro-os-plus::iii-architecture-cortexm-qemu-m4f` | Cortex-M4F (`-mfpu=fpv4-sp-d16`) | `qemu-cortex-m4f` |
+| `micro-os-plus::iii-architecture-cortexm-qemu-m7` | Cortex-M7F (`-mfpu=fpv5-d16`) | `qemu-cortex-m7f` |
+| `micro-os-plus::iii-architecture-cortexm-qemu-m33` | Cortex-M33 (`-mfpu=fpv5-sp-d16`), 1 or 2 CPUs | `pico2-1cpu`, `2xcortex-m33` |
 
-`micro-os-plus::cortexm-qemu` is kept as an alias of the M7 core. Each core
+The legacy names `micro-os-plus::cortexm-qemu-*` (and `micro-os-plus::cortexm-qemu` for the M7 core) are kept as aliases. Each core
 shares `src/rtos/os-core.cpp` (or `os-core-m33.cpp`), `src/semihosting-exit.cpp`
 and the generic `include/`, and differs only in the `-mcpu` flags. The harness
 platform sets `OS_NCPU` and, for the SMP M33 case, `OS_USE_SMP_SCHEDULER`; the
