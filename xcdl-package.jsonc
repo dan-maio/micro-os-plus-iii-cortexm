@@ -5,7 +5,7 @@
   "copyright": "Copyright (c) 2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "micro-os-plus.iii-cortexm",
+      "id": "micro-os-plus.iii.architecture.cortexm",
       "display": "Cortex-M port",
       "description": "Upstream's single-core Cortex-M port core.",
       "publicIncludeFolders": [
@@ -18,7 +18,7 @@
       "alias": "micro-os-plus::cortexm"
     },
     {
-      "id": "micro-os-plus.iii-cortexm-rp2350",
+      "id": "micro-os-plus.iii.architecture.cortexm-rp2350",
       "display": "Cortex-M port, RP2350",
       "description": "The Cortex-M33 core with the RP2350 SMP branch.",
       "publicIncludeFolders": [
@@ -32,7 +32,7 @@
       "alias": "micro-os-plus::cortexm-rp2350"
     },
     {
-      "id": "micro-os-plus.iii-cortexm-rp2040",
+      "id": "micro-os-plus.iii.architecture.cortexm-rp2040",
       "display": "Cortex-M port, RP2040",
       "description": "The RP2350 core brought to the RP2040's Cortex-M0+.",
       "publicIncludeFolders": [
@@ -46,7 +46,7 @@
       "alias": "micro-os-plus::cortexm-rp2040"
     },
     {
-      "id": "micro-os-plus.iii-cortexm-qemu-m0",
+      "id": "micro-os-plus.iii.architecture.cortexm-qemu-m0",
       "display": "Generic Cortex-M0 QEMU core",
       "description": "The single-core port on a generic m0 core, for the QEMU platforms.",
       "publicIncludeFolders": [
@@ -74,12 +74,12 @@
         ]
       },
       "dependencies": [
-        "micro-os-plus.iii"
+        "micro-os-plus.iii.rtos"
       ],
       "alias": "micro-os-plus::cortexm-qemu-m0"
     },
     {
-      "id": "micro-os-plus.iii-cortexm-qemu-m3",
+      "id": "micro-os-plus.iii.architecture.cortexm-qemu-m3",
       "display": "Generic Cortex-M3 QEMU core",
       "description": "The single-core port on a generic m3 core, for the QEMU platforms.",
       "publicIncludeFolders": [
@@ -107,12 +107,12 @@
         ]
       },
       "dependencies": [
-        "micro-os-plus.iii"
+        "micro-os-plus.iii.rtos"
       ],
       "alias": "micro-os-plus::cortexm-qemu-m3"
     },
     {
-      "id": "micro-os-plus.iii-cortexm-qemu-m4f",
+      "id": "micro-os-plus.iii.architecture.cortexm-qemu-m4f",
       "display": "Generic Cortex-M4F QEMU core",
       "description": "The single-core port on a generic m4f core, for the QEMU platforms.",
       "publicIncludeFolders": [
@@ -142,12 +142,12 @@
         ]
       },
       "dependencies": [
-        "micro-os-plus.iii"
+        "micro-os-plus.iii.rtos"
       ],
       "alias": "micro-os-plus::cortexm-qemu-m4f"
     },
     {
-      "id": "micro-os-plus.cortexm-qemu",
+      "id": "micro-os-plus.iii.architecture.cortexm-qemu-m7",
       "display": "Generic Cortex-M7 QEMU core",
       "description": "The single-core port on a generic m7 core, for the QEMU platforms.",
       "publicIncludeFolders": [
@@ -177,12 +177,12 @@
         ]
       },
       "dependencies": [
-        "micro-os-plus.iii"
+        "micro-os-plus.iii.rtos"
       ],
       "alias": "micro-os-plus::cortexm-qemu-m7"
     },
     {
-      "id": "micro-os-plus.iii-cortexm-qemu-m33",
+      "id": "micro-os-plus.iii.architecture.cortexm-qemu-m33",
       "display": "Generic Cortex-M33 QEMU core",
       "description": "The single-core port on a generic m33 core, for the QEMU platforms.",
       "publicIncludeFolders": [
@@ -212,7 +212,7 @@
         ]
       },
       "dependencies": [
-        "micro-os-plus.iii"
+        "micro-os-plus.iii.rtos"
       ],
       "alias": "micro-os-plus::cortexm-qemu-m33"
     }

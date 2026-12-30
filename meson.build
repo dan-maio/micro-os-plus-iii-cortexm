@@ -15,18 +15,18 @@
 
 # This file is intended to be used by applications via:
 #
-# `subdir('xpacks/@micro-os-plus/micro-os-plus-iii-cortexm')`
+# `subdir('xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm')`
 #
 # This creates dependencies that can be linked to a target with:
 #
-# `dependencies: [micro_os_plus_iii_cortexm_dependency],`
-# `dependencies: [micro_os_plus_iii_cortexm_rp2350_dependency],`
-# `dependencies: [micro_os_plus_iii_cortexm_rp2040_dependency],`
-# `dependencies: [micro_os_plus_iii_cortexm_qemu_m0_dependency],`
-# `dependencies: [micro_os_plus_iii_cortexm_qemu_m3_dependency],`
-# `dependencies: [micro_os_plus_iii_cortexm_qemu_m4f_dependency],`
-# `dependencies: [micro_os_plus_cortexm_qemu_dependency],`
-# `dependencies: [micro_os_plus_iii_cortexm_qemu_m33_dependency],`
+# `dependencies: [micro_os_plus_iii_architecture_cortexm_dependency],`
+# `dependencies: [micro_os_plus_iii_architecture_cortexm_rp2350_dependency],`
+# `dependencies: [micro_os_plus_iii_architecture_cortexm_rp2040_dependency],`
+# `dependencies: [micro_os_plus_iii_architecture_cortexm_qemu_m0_dependency],`
+# `dependencies: [micro_os_plus_iii_architecture_cortexm_qemu_m3_dependency],`
+# `dependencies: [micro_os_plus_iii_architecture_cortexm_qemu_m4f_dependency],`
+# `dependencies: [micro_os_plus_iii_architecture_cortexm_qemu_m7_dependency],`
+# `dependencies: [micro_os_plus_iii_architecture_cortexm_qemu_m33_dependency],`
 
 # Note: the Meson configuration is provided only as a proof of concept;
 # for production it might need some refinements.
@@ -34,7 +34,7 @@
 # -----------------------------------------------------------------------------
 
 # A source code library with µOS++ Cortex-M port.
-message('Processing xpm package @micro-os-plus/micro-os-plus-iii-cortexm...')
+message('Processing xpm package @micro-os-plus/micro-os-plus-iii-architecture-cortexm...')
 
 # -----------------------------------------------------------------------------
 
@@ -63,7 +63,7 @@ _local_sources += [
 ]
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-micro_os_plus_iii_cortexm_dependency = declare_dependency(
+micro_os_plus_iii_architecture_cortexm_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
   compile_args: _local_compile_args,
   sources: files(_local_sources),
@@ -74,8 +74,8 @@ micro_os_plus_iii_cortexm_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-micro_os_plus_iii_cortexm_dependency_compile_c_args = _local_compile_c_args
-micro_os_plus_iii_cortexm_dependency_compile_cpp_args = _local_compile_cpp_args
+micro_os_plus_iii_architecture_cortexm_dependency_compile_c_args = _local_compile_c_args
+micro_os_plus_iii_architecture_cortexm_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
@@ -83,7 +83,7 @@ endforeach
 foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> micro_os_plus_iii_cortexm_dependency')
+message('> micro_os_plus_iii_architecture_cortexm_dependency')
 
 # -----------------------------------------------------------------------------
 # Alias.
@@ -133,7 +133,7 @@ _local_sources += [
 ]
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-micro_os_plus_iii_cortexm_rp2350_dependency = declare_dependency(
+micro_os_plus_iii_architecture_cortexm_rp2350_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
   compile_args: _local_compile_args,
   sources: files(_local_sources),
@@ -144,8 +144,8 @@ micro_os_plus_iii_cortexm_rp2350_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-micro_os_plus_iii_cortexm_rp2350_dependency_compile_c_args = _local_compile_c_args
-micro_os_plus_iii_cortexm_rp2350_dependency_compile_cpp_args = _local_compile_cpp_args
+micro_os_plus_iii_architecture_cortexm_rp2350_dependency_compile_c_args = _local_compile_c_args
+micro_os_plus_iii_architecture_cortexm_rp2350_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
@@ -153,7 +153,7 @@ endforeach
 foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> micro_os_plus_iii_cortexm_rp2350_dependency')
+message('> micro_os_plus_iii_architecture_cortexm_rp2350_dependency')
 
 # -----------------------------------------------------------------------------
 # Alias.
@@ -203,7 +203,7 @@ _local_sources += [
 ]
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-micro_os_plus_iii_cortexm_rp2040_dependency = declare_dependency(
+micro_os_plus_iii_architecture_cortexm_rp2040_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
   compile_args: _local_compile_args,
   sources: files(_local_sources),
@@ -214,8 +214,8 @@ micro_os_plus_iii_cortexm_rp2040_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-micro_os_plus_iii_cortexm_rp2040_dependency_compile_c_args = _local_compile_c_args
-micro_os_plus_iii_cortexm_rp2040_dependency_compile_cpp_args = _local_compile_cpp_args
+micro_os_plus_iii_architecture_cortexm_rp2040_dependency_compile_c_args = _local_compile_c_args
+micro_os_plus_iii_architecture_cortexm_rp2040_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
@@ -223,7 +223,7 @@ endforeach
 foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> micro_os_plus_iii_cortexm_rp2040_dependency')
+message('> micro_os_plus_iii_architecture_cortexm_rp2040_dependency')
 
 # -----------------------------------------------------------------------------
 # Alias.
@@ -292,16 +292,16 @@ _local_link_args += [
 # The dependencies are single objects; enclose them in brackets,
 # to append them as elements of the list.
 _local_dependencies += [
-  micro_os_plus_iii_dependency,
+  micro_os_plus_iii_rtos_dependency,
 ]
 
 # The dependencies' C/C++ args are lists; add them without brackets,
 # to concatenate their elements rather than nest the lists.
-_local_compile_c_args += micro_os_plus_iii_dependency_compile_c_args
-_local_compile_cpp_args += micro_os_plus_iii_dependency_compile_cpp_args
+_local_compile_c_args += micro_os_plus_iii_rtos_dependency_compile_c_args
+_local_compile_cpp_args += micro_os_plus_iii_rtos_dependency_compile_cpp_args
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-micro_os_plus_iii_cortexm_qemu_m0_dependency = declare_dependency(
+micro_os_plus_iii_architecture_cortexm_qemu_m0_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
   compile_args: _local_compile_args,
   sources: files(_local_sources),
@@ -312,8 +312,8 @@ micro_os_plus_iii_cortexm_qemu_m0_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-micro_os_plus_iii_cortexm_qemu_m0_dependency_compile_c_args = _local_compile_c_args
-micro_os_plus_iii_cortexm_qemu_m0_dependency_compile_cpp_args = _local_compile_cpp_args
+micro_os_plus_iii_architecture_cortexm_qemu_m0_dependency_compile_c_args = _local_compile_c_args
+micro_os_plus_iii_architecture_cortexm_qemu_m0_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
@@ -321,7 +321,7 @@ endforeach
 foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> micro_os_plus_iii_cortexm_qemu_m0_dependency')
+message('> micro_os_plus_iii_architecture_cortexm_qemu_m0_dependency')
 
 # -----------------------------------------------------------------------------
 # Alias.
@@ -390,16 +390,16 @@ _local_link_args += [
 # The dependencies are single objects; enclose them in brackets,
 # to append them as elements of the list.
 _local_dependencies += [
-  micro_os_plus_iii_dependency,
+  micro_os_plus_iii_rtos_dependency,
 ]
 
 # The dependencies' C/C++ args are lists; add them without brackets,
 # to concatenate their elements rather than nest the lists.
-_local_compile_c_args += micro_os_plus_iii_dependency_compile_c_args
-_local_compile_cpp_args += micro_os_plus_iii_dependency_compile_cpp_args
+_local_compile_c_args += micro_os_plus_iii_rtos_dependency_compile_c_args
+_local_compile_cpp_args += micro_os_plus_iii_rtos_dependency_compile_cpp_args
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-micro_os_plus_iii_cortexm_qemu_m3_dependency = declare_dependency(
+micro_os_plus_iii_architecture_cortexm_qemu_m3_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
   compile_args: _local_compile_args,
   sources: files(_local_sources),
@@ -410,8 +410,8 @@ micro_os_plus_iii_cortexm_qemu_m3_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-micro_os_plus_iii_cortexm_qemu_m3_dependency_compile_c_args = _local_compile_c_args
-micro_os_plus_iii_cortexm_qemu_m3_dependency_compile_cpp_args = _local_compile_cpp_args
+micro_os_plus_iii_architecture_cortexm_qemu_m3_dependency_compile_c_args = _local_compile_c_args
+micro_os_plus_iii_architecture_cortexm_qemu_m3_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
@@ -419,7 +419,7 @@ endforeach
 foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> micro_os_plus_iii_cortexm_qemu_m3_dependency')
+message('> micro_os_plus_iii_architecture_cortexm_qemu_m3_dependency')
 
 # -----------------------------------------------------------------------------
 # Alias.
@@ -490,16 +490,16 @@ _local_link_args += [
 # The dependencies are single objects; enclose them in brackets,
 # to append them as elements of the list.
 _local_dependencies += [
-  micro_os_plus_iii_dependency,
+  micro_os_plus_iii_rtos_dependency,
 ]
 
 # The dependencies' C/C++ args are lists; add them without brackets,
 # to concatenate their elements rather than nest the lists.
-_local_compile_c_args += micro_os_plus_iii_dependency_compile_c_args
-_local_compile_cpp_args += micro_os_plus_iii_dependency_compile_cpp_args
+_local_compile_c_args += micro_os_plus_iii_rtos_dependency_compile_c_args
+_local_compile_cpp_args += micro_os_plus_iii_rtos_dependency_compile_cpp_args
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-micro_os_plus_iii_cortexm_qemu_m4f_dependency = declare_dependency(
+micro_os_plus_iii_architecture_cortexm_qemu_m4f_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
   compile_args: _local_compile_args,
   sources: files(_local_sources),
@@ -510,8 +510,8 @@ micro_os_plus_iii_cortexm_qemu_m4f_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-micro_os_plus_iii_cortexm_qemu_m4f_dependency_compile_c_args = _local_compile_c_args
-micro_os_plus_iii_cortexm_qemu_m4f_dependency_compile_cpp_args = _local_compile_cpp_args
+micro_os_plus_iii_architecture_cortexm_qemu_m4f_dependency_compile_c_args = _local_compile_c_args
+micro_os_plus_iii_architecture_cortexm_qemu_m4f_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
@@ -519,7 +519,7 @@ endforeach
 foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> micro_os_plus_iii_cortexm_qemu_m4f_dependency')
+message('> micro_os_plus_iii_architecture_cortexm_qemu_m4f_dependency')
 
 # -----------------------------------------------------------------------------
 # Alias.
@@ -590,16 +590,16 @@ _local_link_args += [
 # The dependencies are single objects; enclose them in brackets,
 # to append them as elements of the list.
 _local_dependencies += [
-  micro_os_plus_iii_dependency,
+  micro_os_plus_iii_rtos_dependency,
 ]
 
 # The dependencies' C/C++ args are lists; add them without brackets,
 # to concatenate their elements rather than nest the lists.
-_local_compile_c_args += micro_os_plus_iii_dependency_compile_c_args
-_local_compile_cpp_args += micro_os_plus_iii_dependency_compile_cpp_args
+_local_compile_c_args += micro_os_plus_iii_rtos_dependency_compile_c_args
+_local_compile_cpp_args += micro_os_plus_iii_rtos_dependency_compile_cpp_args
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-micro_os_plus_cortexm_qemu_dependency = declare_dependency(
+micro_os_plus_iii_architecture_cortexm_qemu_m7_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
   compile_args: _local_compile_args,
   sources: files(_local_sources),
@@ -610,8 +610,8 @@ micro_os_plus_cortexm_qemu_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-micro_os_plus_cortexm_qemu_dependency_compile_c_args = _local_compile_c_args
-micro_os_plus_cortexm_qemu_dependency_compile_cpp_args = _local_compile_cpp_args
+micro_os_plus_iii_architecture_cortexm_qemu_m7_dependency_compile_c_args = _local_compile_c_args
+micro_os_plus_iii_architecture_cortexm_qemu_m7_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
@@ -619,7 +619,7 @@ endforeach
 foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> micro_os_plus_cortexm_qemu_dependency')
+message('> micro_os_plus_iii_architecture_cortexm_qemu_m7_dependency')
 
 # -----------------------------------------------------------------------------
 # Alias.
@@ -690,16 +690,16 @@ _local_link_args += [
 # The dependencies are single objects; enclose them in brackets,
 # to append them as elements of the list.
 _local_dependencies += [
-  micro_os_plus_iii_dependency,
+  micro_os_plus_iii_rtos_dependency,
 ]
 
 # The dependencies' C/C++ args are lists; add them without brackets,
 # to concatenate their elements rather than nest the lists.
-_local_compile_c_args += micro_os_plus_iii_dependency_compile_c_args
-_local_compile_cpp_args += micro_os_plus_iii_dependency_compile_cpp_args
+_local_compile_c_args += micro_os_plus_iii_rtos_dependency_compile_c_args
+_local_compile_cpp_args += micro_os_plus_iii_rtos_dependency_compile_cpp_args
 
 # https://mesonbuild.com/Reference-manual_functions.html#declare_dependency
-micro_os_plus_iii_cortexm_qemu_m33_dependency = declare_dependency(
+micro_os_plus_iii_architecture_cortexm_qemu_m33_dependency = declare_dependency(
   include_directories: include_directories(_local_include_directories),
   compile_args: _local_compile_args,
   sources: files(_local_sources),
@@ -710,8 +710,8 @@ micro_os_plus_iii_cortexm_qemu_m33_dependency = declare_dependency(
 
 # Meson dependencies cannot differentiate between C and C++ compile args;
 # they are therefore exposed as separate variables alongside the dependency.
-micro_os_plus_iii_cortexm_qemu_m33_dependency_compile_c_args = _local_compile_c_args
-micro_os_plus_iii_cortexm_qemu_m33_dependency_compile_cpp_args = _local_compile_cpp_args
+micro_os_plus_iii_architecture_cortexm_qemu_m33_dependency_compile_c_args = _local_compile_c_args
+micro_os_plus_iii_architecture_cortexm_qemu_m33_dependency_compile_cpp_args = _local_compile_cpp_args
 
 foreach name : _local_include_directories
   message('+ -I ' + name)
@@ -719,7 +719,7 @@ endforeach
 foreach name : _local_sources + _local_compile_definitions + _local_compile_args + _local_compile_c_args + _local_compile_cpp_args + _local_link_args
   message('+ ' + name)
 endforeach
-message('> micro_os_plus_iii_cortexm_qemu_m33_dependency')
+message('> micro_os_plus_iii_architecture_cortexm_qemu_m33_dependency')
 
 # -----------------------------------------------------------------------------
 # Alias.

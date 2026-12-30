@@ -534,7 +534,7 @@ namespace os
           // kernel's.
           rtos::scheduler::os_idle_thread_core[0] = ::os_idle_thread;
 #else
-          rtos::scheduler::current_thread_ = pth;
+          rtos::scheduler::internal_current_thread_ = pth;
 #endif /* defined(OS_USE_SMP_SCHEDULER) */
 
           // Trigger the PendSV; the exception will happen a bit later,
@@ -621,7 +621,7 @@ namespace os
             {
 #if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
               trace::printf ("port::scheduler::%s() %s nop\n", __func__,
-                             rtos::scheduler::current_thread_->name ());
+                             rtos::scheduler::internal_current_thread_->name ());
 #endif
               return;
             }
@@ -922,7 +922,7 @@ namespace os
 
 #else
 
-          rtos::thread* old_thread = rtos::scheduler::current_thread_;
+          rtos::thread* old_thread = rtos::scheduler::internal_current_thread_;
 
           // Save the current SP in the initial context.
           old_thread->context_.port_.stack_ptr = sp;
@@ -936,12 +936,12 @@ namespace os
 
 #if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
           trace::printf ("port::scheduler::%s() to %s\n", __func__,
-                         rtos::scheduler::current_thread_->name ());
+                         rtos::scheduler::internal_current_thread_->name ());
 #endif
 
           // Prepare a local copy of the new thread SP.
           stack::element_t* out_sp
-              = rtos::scheduler::current_thread_->context_.port_.stack_ptr;
+              = rtos::scheduler::internal_current_thread_->context_.port_.stack_ptr;
 
 #endif /* defined(OS_USE_SMP_SCHEDULER) */
 

@@ -338,7 +338,7 @@ namespace os
           NVIC_SetPriority (static_cast<IRQn_Type> (SSE200_MHU_IRQ_CORE0),
                             (1UL << __NVIC_PRIO_BITS) - 1UL);
 #else
-          rtos::scheduler::current_thread_
+          rtos::scheduler::internal_current_thread_
               = reinterpret_cast<rtos::thread*> (&fake_thread);
 
           lock_state = state::init;
@@ -527,21 +527,21 @@ namespace os
 
           SCB->ICSR = SCB_ICSR_PENDSVCLR_Msk;
 
-          rtos::thread* old_thread = rtos::scheduler::current_thread_;
+          rtos::thread* old_thread = rtos::scheduler::internal_current_thread_;
           old_thread->context_.port_.stack_ptr = sp;
           rtos::scheduler::internal_switch_threads ();
           stack::element_t* out_sp
-              = rtos::scheduler::current_thread_->context_.port_.stack_ptr;
+              = rtos::scheduler::internal_current_thread_->context_.port_.stack_ptr;
 
           __set_PRIMASK (pri);
 
           g_boot_mark (6);
           g_sw_old = old_thread;
-          g_sw_new = rtos::scheduler::current_thread_;
+          g_sw_new = rtos::scheduler::internal_current_thread_;
           g_sw_outsp = out_sp;
           g_sw_old_name = old_thread ? old_thread->name () : "?";
-          g_sw_new_name = rtos::scheduler::current_thread_
-                              ? rtos::scheduler::current_thread_->name ()
+          g_sw_new_name = rtos::scheduler::internal_current_thread_
+                              ? rtos::scheduler::internal_current_thread_->name ()
                               : "?";
           g_sw_hist[g_sw_count & 7] = g_sw_new_name;
           g_sw_count = g_sw_count + 1;
