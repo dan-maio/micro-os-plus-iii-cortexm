@@ -564,6 +564,40 @@ namespace os
         {
           stack::element_t* sp_;
 
+          // A thread without privilege (CONTROL.nPRIV): the save below runs
+          // with privilege, so its 100 bytes must be the thread's own. TTT
+          // asks the MPU what the thread may write: they must be in one
+          // region it may write (MRVALID, RW). Otherwise nothing is saved and
+          // the thread goes back to an address it may not execute: its fault
+          // ends it. Only with the MPU on (MPU_CTRL.ENABLE): without it TTT
+          // reports no region for any address, and the thread is saved as
+          // before. r0-r3 are free here (in the hardware's frame).
+          asm volatile (
+              " mrs r0, CONTROL                     \n"
+              " tst r0, #1                          \n"
+              " beq 1f                              \n"
+              " movw r1, #0xED94                    \n"
+              " movt r1, #0xE000                    \n"
+              " ldr r1, [r1]                        \n"
+              " tst r1, #1                          \n"
+              " beq 1f                              \n"
+              " mrs r0, PSP                         \n"
+              " sub r1, r0, #100                    \n"
+              " ttt r1, r1                          \n"
+              " sub r2, r0, #4                      \n"
+              " ttt r2, r2                          \n"
+              " eor r2, r2, r1                      \n"
+              " tst r2, #0xFF                       \n"
+              " bne 2f                              \n"
+              " and r1, r1, #0x90000                \n"
+              " cmp r1, #0x90000                    \n"
+              " beq 1f                              \n"
+              "2:                                   \n"
+              " mov r1, #0xF0000000                 \n"
+              " str r1, [r0, #24]                   \n"
+              " bx lr                               \n"
+              "1:                                   \n");
+
           asm volatile (
               // Get the thread stack
               " mrs %[r], PSP                       \n"
