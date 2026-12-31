@@ -111,7 +111,15 @@ namespace os
         inline bool __attribute__ ((always_inline))
         locked (void)
         {
-          return lock_state[port_cpu_id ()] != state::unlocked;
+          // Read the core id and that core's state with the interrupts
+          // masked. With them enabled, a preemption between the two reads
+          // can move the caller to the other core, and it would get the
+          // state of the core it left, locked by the thread now there.
+          uint32_t pri = __get_PRIMASK ();
+          __disable_irq ();
+          bool v = lock_state[port_cpu_id ()] != state::unlocked;
+          __set_PRIMASK (pri);
+          return v;
         }
 
 #else
