@@ -431,6 +431,30 @@ namespace os
          * is claimed by zeroing its stack_ptr, matching the kernel SMP pick
          * loop's "stack_ptr != nullptr" guard.
          */
+        /**
+         * @brief Set this core's hardware stack limit for a thread.
+         *
+         * @details
+         * PSPLIM is set to the bottom of the thread stack, after the magic
+         * word checked by the kernel and rounded up to 8 bytes, so that an
+         * overflow raises a fault (UFSR.STKOF) instead of silently
+         * overwriting the memory below the stack. The register is banked
+         * per core and not used in Handler mode, so it does not matter that
+         * PSP still points to the old thread.
+         */
+        static inline void __attribute__ ((always_inline))
+        set_thread_stack_limit (rtos::thread* th)
+        {
+          uint32_t limit
+              = (static_cast<uint32_t> (
+                     reinterpret_cast<uintptr_t> (th->stack ().bottom ()))
+                 + static_cast<uint32_t> (
+                     sizeof (rtos::thread::stack::element_t))
+                 + 7U)
+                & ~7U;
+          __asm__ volatile ("msr psplim, %0" : : "r"(limit) :);
+        }
+
         stack::element_t*
         switch_stacks (stack::element_t* sp)
         {
@@ -481,6 +505,8 @@ namespace os
               for (;;)
                 __asm__ volatile ("wfi");
             }
+
+          set_thread_stack_limit (new_thread);
 
           stack::element_t* out_sp;
           if (new_thread != old_thread)
@@ -533,6 +559,7 @@ namespace os
           rtos::scheduler::internal_switch_threads ();
           stack::element_t* out_sp
               = rtos::scheduler::current_thread_->context_.port_.stack_ptr;
+          set_thread_stack_limit (rtos::scheduler::current_thread_);
 
           __set_PRIMASK (pri);
 
