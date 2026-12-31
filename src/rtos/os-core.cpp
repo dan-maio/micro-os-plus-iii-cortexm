@@ -75,10 +75,6 @@ static_assert (OS_NCPU == 1,
 
 // ----------------------------------------------------------------------------
 
-#if defined(__ARM_ARCH_6M__)
-extern uint32_t __vectors_start;
-#endif
-
 #if defined(OS_USE_SMP_SCHEDULER)
 // The kernel's idle thread, registered as CPU 0's idle in start().
 extern os::rtos::thread* os_idle_thread;
@@ -429,16 +425,13 @@ namespace os
          * Guide to ARM Cortex!-M3 and Cortex-M4 Processors" by
          * Joseph Yiu, provides a simpler solution.
          *
-         * The optimization attribute is required for ARM-v6M
-         * where instead of reading VTOR, the stack address is
-         * fetched from the first flash word, and reading from
-         * 0x0 is usually considered undefined behaviour.
+         * MSP is reset to `__stack`, the top of the interrupt stack
+         * (the value also stored in the first word of the vector
+         * table), unless `OS_DISABLE_CORTEXM_SET_MSP_VIA_VTOR` is
+         * defined.
          */
         void
-#if defined(__ARM_ARCH_6M__)
-            __attribute__ ((optimize ("no-delete-null-pointer-checks")))
-#endif
-            start (void)
+        start (void)
         {
 #if defined(OS_TRACE_RTOS_SCHEDULER)
           trace::printf ("port::scheduler::%s() \n", __func__);
@@ -473,43 +466,15 @@ namespace os
           // to the main thread, which has its own PSP, so the current
           // stack shouldn't be a problem.
 
-#if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
-
+          // Not read from the vector table, which may not be at address 0
+          // (Armv6-M has no VTOR, and on some devices address 0 is a boot
+          // ROM or a bootloader); `__stack` is the value stored there.
 #if !defined(OS_DISABLE_CORTEXM_SET_MSP_VIA_VTOR)
 #pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wold-style-cast"
 #pragma GCC diagnostic ignored "-Wdeprecated"
-          __set_MSP (*(reinterpret_cast<uint32_t*> (SCB->VTOR)));
+          __set_MSP (reinterpret_cast<uint32_t> (&__stack));
 #pragma GCC diagnostic pop
 #endif /* !defined(OS_DISABLE_CORTEXM_SET_MSP_VIA_VTOR) */
-
-#elif defined(__ARM_ARCH_6M__)
-
-          // VTOR in not available on this architecture.
-          // Read the stack pointer from the first word
-          // stored in the vectors table. Since normally
-          // accesses that dereference the NULL pointer,
-          // are undefined, the function needs to be marked
-          // as -fno-delete-null-pointer-checks.
-
-#if 0
-          // An alternate way would try to fool the compiler
-          // with a volatile pointer, but this is not
-          // guaranteed to work in future versions.
-          uint32_t* volatile vectors_addr = 0x00000000;
-          __set_MSP (*vectors_addr);
-#else
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wdeprecated"
-          __set_MSP (*(static_cast<uint32_t*> (0x00000000)));
-#pragma GCC diagnostic pop
-#endif
-
-#else
-
-#error Implement __set_MSP() on this architecture.
-
-#endif
 
           // Guarantee that the interrupt stack is properly aligned.
           assert ((__get_MSP () & 7) == 0);
