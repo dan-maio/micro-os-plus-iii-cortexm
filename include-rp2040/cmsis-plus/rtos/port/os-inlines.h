@@ -598,7 +598,6 @@ namespace os
   } /* namespace rtos */
 } /* namespace os */
 
-#pragma GCC diagnostic pop
 
 // ----------------------------------------------------------------------------
 
