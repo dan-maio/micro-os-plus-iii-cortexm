@@ -180,17 +180,13 @@ namespace os
 
         rtos::thread::stack::element_t* p = stack.top ();
 
-        assert ((p - stack.bottom ())
-                > static_cast<int> (2 * sizeof (stack::frame_t)));
+        assert (static_cast<std::size_t> (p - stack.bottom ())
+                    * sizeof (rtos::thread::stack::element_t)
+                > 2 * sizeof (stack::frame_t));
 
         p -= (sizeof (stack::frame_t)
               / sizeof (rtos::thread::stack::element_t));
 
-        if ((reinterpret_cast<uintptr_t> (p) & 3) != 0)
-          {
-            p = reinterpret_cast<rtos::thread::stack::element_t*> (
-                (reinterpret_cast<int> (p)) & (~3));
-          }
 
         if ((reinterpret_cast<uintptr_t> (p) & 7) == 0)
           {
@@ -221,7 +217,7 @@ namespace os
 
         th_ctx->port_.stack_ptr = p;
 
-        assert (((reinterpret_cast<int> (&f->r0)) & 7) == 0);
+        assert ((reinterpret_cast<uintptr_t> (&f->r0) & 7) == 0);
       }
 
       void
