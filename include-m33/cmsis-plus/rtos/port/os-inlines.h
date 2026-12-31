@@ -264,8 +264,18 @@ namespace os
         inline bool
         is_priority_valid (void)
         {
+          // Reset (1), NMI (2) and HardFault (3) have fixed priorities,
+          // higher than any configurable one; no critical section masks
+          // them, so system calls are never valid from them.
+          const uint32_t exception = __get_IPSR ();
+          if (exception > 0 && exception < 4)
+            {
+              return false;
+            }
+
 #if defined(OS_USE_SMP_SCHEDULER)
-          // With DI/EI (PRIMASK) critical sections, all priorities are valid.
+          // With DI/EI (PRIMASK) critical sections, all the other priorities are
+          // valid.
           return true;
 #else
 #if defined(OS_INTEGER_RTOS_CRITICAL_SECTION_INTERRUPT_PRIORITY)
