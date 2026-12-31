@@ -223,13 +223,25 @@ namespace os
       void
       clock_systick::start (void)
       {
-#if defined(NDEBUG)
-        SysTick_Config (SystemCoreClock / rtos::clock_systick::frequency_hz);
-#else
-        assert (SysTick_Config (SystemCoreClock
-                                / rtos::clock_systick::frequency_hz)
-                == 0);
-#endif
+        // Fails if the reload value does not fit in 24 bits, or if it is 0
+        // (SystemCoreClock not set, or lower than the tick frequency).
+        if (SysTick_Config (SystemCoreClock
+                            / rtos::clock_systick::frequency_hz)
+            != 0)
+          {
+            // Without a tick all timeouts would wait forever, and a reset
+            // would only fail again. In all builds, stop here, like the
+            // default fault handlers, so the failure is visible to a
+            // debugger.
+            trace::printf ("port::clock_systick::%s() SysTick_Config() "
+                           "failed, SystemCoreClock %u\n",
+                           __func__, static_cast<unsigned> (SystemCoreClock));
+            __disable_irq ();
+            for (;;)
+              {
+                __NOP ();
+              }
+          }
         NVIC_SetPriority (SysTick_IRQn, (1UL << __NVIC_PRIO_BITS) - 1UL);
       }
 
