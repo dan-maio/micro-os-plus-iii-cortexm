@@ -491,9 +491,10 @@ namespace os
           // One disadvantage of this simple method is that
           // the first context switch will want to save the initial SP
           // somewhere, so prepare a fake thread context.
-          // Don't worry for being on the stack, this is used
-          // only once and can be overridden later.
-          os_thread_t fake_thread;
+          // Static, as in the multi-core ports: MSP was reset to the top of
+          // the stack which this function runs on, so the first exception
+          // would overwrite it there while the context switch uses it.
+          static os_thread_t fake_thread;
           memset (&fake_thread, 0, sizeof (os_thread_t));
 
           fake_thread.name = "fake_thread";
